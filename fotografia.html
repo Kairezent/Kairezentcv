@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fotografía - Galería</title>
+  <style>
+    :root{ --bg:#f6f7fb; --card:#ffffff; --text:#1f2937; --accent:#4f46e5; --line:#e5e7eb; }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: url("Fondo.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color:var(--text);
+      font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial
+    }
+    .wrap{ max-width:1400px; margin:24px auto 64px; padding:0 16px }
+
+    header{ display:flex; justify-content:space-between; align-items:center; margin:8px 0 16px }
+    h1{ font-size:24px; margin:0 }
+
+    .nav{ display:flex; gap:12px }
+    .nav-btn{
+      background:#4f46e5; color:#fff; font-weight:700; font-size:15px;
+      border:none; border-radius:12px; padding:10px 18px; cursor:pointer;
+      box-shadow:0 6px 18px rgba(79,70,229,.35); transition:all .2s ease;
+    }
+    .nav-btn:hover{ background:#4338ca; box-shadow:0 8px 22px rgba(79,70,229,.45) }
+    .nav-btn:active{ transform:scale(.97) }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:24px;
+      box-shadow:0 20px 60px rgba(15,23,42,.08)
+    }
+
+    .gallery{
+      display:grid;
+      gap:24px;
+      grid-template-columns:repeat(2, 1fr);
+      justify-content:center;
+    }
+    .gallery a{ display:block; border-radius:14px; overflow:hidden; background:#fff; }
+    .gallery img{ width:100%; height:auto; display:block; object-fit:contain; }
+
+    @media (max-width:768px){
+      .gallery{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Galería de Fotografía</h1>
+      <div class="nav">
+        <button class="nav-btn" onclick="goWithPop('index.html')">Regresar</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="gallery">
+        <a href="Foto 1.JPG" target="_blank" rel="noopener">
+          <img src="Foto 1.JPG" alt="Foto 1" loading="lazy">
+        </a>
+        <a href="Foto 2.JPG" target="_blank" rel="noopener">
+          <img src="Foto 2.JPG" alt="Foto 2" loading="lazy">
+        </a>
+        <a href="Foto 3.JPG" target="_blank" rel="noopener">
+          <img src="Foto 3.JPG" alt="Foto 3" loading="lazy">
+        </a>
+        <a href="Foto 4.JPEG" target="_blank" rel="noopener">
+          <img src="Foto 4.JPEG" alt="Foto 4" loading="lazy">
+        </a>
+        <a href="Foto 5.JPG" target="_blank" rel="noopener">
+          <img src="Foto 5.JPG" alt="Foto 5" loading="lazy">
+        </a>
+        <a href="Foto 6.JPG" target="_blank" rel="noopener">
+          <img src="Foto 6.JPG" alt="Foto 6" loading="lazy">
+        </a>
+        <a href="Foto 7.JPG" target="_blank" rel="noopener">
+          <img src="Foto 7.JPG" alt="Foto 7" loading="lazy">
+        </a>
+        <a href="Foto 8.JPG" target="_blank" rel="noopener">
+          <img src="Foto 8.JPG" alt="Foto 8" loading="lazy">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <audio id="pop" preload="auto">
+    <source src="Sonido%20POP.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const popEl = document.getElementById("pop");
+    function delay(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+    async function goWithPop(url){
+      try {
+        popEl.currentTime = 0;
+        const p = popEl.play();
+        if (p && typeof p.then === "function") {
+          await p.catch(()=>{});
+        }
+        await delay(450); 
+      } finally {
+        location.href = url;
+      }
+    }
+  </script>
+</body>
+</html>
